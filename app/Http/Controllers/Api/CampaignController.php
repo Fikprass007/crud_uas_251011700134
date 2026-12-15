@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 
 namespace App\Http\Controllers\Api;
 
@@ -14,7 +14,7 @@ class CampaignController extends Controller
     public function index(Request $request): JsonResponse
     {
         $campaigns = Campaign::query()
-            ->latest()
+            ->orderBy('campaign_code')
             ->paginate($request->integer('per_page', 15));
 
         return response()->json([

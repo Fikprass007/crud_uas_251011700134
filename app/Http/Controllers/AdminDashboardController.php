@@ -15,7 +15,7 @@ class AdminDashboardController extends Controller
             'campaignCount' => Campaign::count(),
             'userCount' => User::count(),
             'totalBudget' => Campaign::sum('biaya'),
-            'latestCampaigns' => Campaign::latest()->take(5)->get(),
+            'latestCampaigns' => Campaign::orderBy('campaign_code')->take(5)->get(),
         ]);
     }
 }

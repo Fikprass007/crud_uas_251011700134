@@ -14,7 +14,7 @@ class AdminCampaignController extends Controller
 {
     public function index(): View
     {
-        $campaigns = Campaign::latest()->get();
+        $campaigns = Campaign::orderBy('campaign_code')->get();
 
         return view('admin.campaigns.index', compact('campaigns'));
     }
@@ -69,7 +69,7 @@ class AdminCampaignController extends Controller
 
     public function cetakPdf(): Response
     {
-        $campaigns = Campaign::latest()->get();
+        $campaigns = Campaign::orderBy('campaign_code')->get();
         $pdf = Pdf::loadView('admin.campaigns.pdf', compact('campaigns'))->setPaper('a4', 'landscape');
 
         return $pdf->stream('campaigns.pdf');
