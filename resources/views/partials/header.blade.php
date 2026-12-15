@@ -23,6 +23,9 @@
             <a class="font-semibold text-gray-700 hover:text-orange-500 transition-colors duration-200"
                href="{{ url('/contact') }}">Contact Us</a>
 
+            <a class="font-semibold text-white bg-orange-500 hover:bg-orange-600 px-4 py-2 rounded-lg transition-colors duration-200"
+               href="{{ route('admin.login') }}">Admin</a>
+
         </div>
 
     </nav>
